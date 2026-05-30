@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background: radial-gradient(circle at top left,#ff4d6d22,transparent 20%),
+                radial-gradient(circle at bottom right,#7c3aed22,transparent 25%),
+                #070b1a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* STARS */
+.stars{position:fixed;width:100%;height:100%;z-index:-1;}
+.star{
+    position:absolute;
+    width:2px;height:2px;
+    background:white;
+    animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:0.2;}to{opacity:1;}}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff4d6d;
+    animation:floatUp linear forwards;
+}
+@keyframes floatUp{
+    to{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+
+section{padding:70px 10%;text-align:center;}
+
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.hero h1{
+    font-size:4rem;
+    font-family:'Dancing Script',cursive;
+    color:#ffccd5;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+.glass{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:18px;
+    margin:15px auto;
+    width:80%;
+}
+
+/* MUSIC */
+.music-card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    max-width:550px;
+    margin:auto;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.06);
+}
+
+.music-cover{
+    width:110px;
+    height:110px;
+    border-radius:15px;
+    object-fit:cover;
+}
+
+.play-wrapper{
+    display:flex;
+    justify-content:center;
+    margin-top:15px;
+}
+
+.play-btn{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* PROGRESS */
+.progress-container{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+#progressBar{
+    flex:1;
+}
+
+/* GALLERY HOVER EFFECT */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px rgba(255,77,109,0.5);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+/* HEART OVERLAY */
+.card::after{
+    content:"❤️";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    font-size:40px;
+    opacity:0;
+    transition:0.4s;
+}
+
+.card:hover::after{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+}
+
+.card p{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:rgba(0,0,0,0.6);
+    padding:8px;
+}
+
+/* COUNTER */
+.counter span{
+    display:block;
+    font-size:1.8rem;
+    color:#ff758f;
+}
+
+.typing{
+    border-right:2px solid #ff4d6d;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+    <h1>Happy 1st Month, My KitKat ❤️</h1>
+    <p>28 April (The beginning of an amazing journey) 💕</p>
+    <p style="opacity:0.8;">
+        Only a month with you… and it already means so much and we have already created so many memories together ❤️
+    </p>
+    <p id="heroTyping" style="color:#ff758f;"></p>
+    <p style="font-size:0.9rem;opacity:0.6;">
+        (This is just the beginning…)
+    </p>
+    <button onclick="scrollToSection('timeline')">Start</button>
+</div>
+</section>
+
+<!-- SONG -->
+<section>
+<h2>For You 🎶</h2>
+
+<div class="music-card">
+<img src="10.jpeg" class="music-cover">
+
+<div>
+<h3>"Tu hi mera… tu hi mera…"❤️</h3>
+<p>Every time I hear this song, it reminds me of you…  
+Because for me, you really important 💕</p><br>
+
+<audio id="song" src="song.mpeg"></audio>
+
+<div class="progress-container">
+<span id="currentTime">0:00</span>
+<input type="range" id="progressBar" value="0">
+<span id="duration">3:44</span>
+</div>
+
+<div class="play-wrapper">
+<button class="play-btn" onclick="togglePlay()">
+<span id="playIcon">▶</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+<h2>The Moments That Made Us 💕</h2>
+<p style="opacity:0.7;margin-bottom:20px;">From the first day… to now ❤️</p>
+
+<div class="glass hidden">That first coffee and maggie with you (an unofficial date ig) ❤️</div>
+<div class="glass hidden">That late night calls that never felt long enough and I just want more and more of that 🌙</div>
+<div class="glass hidden">That crazy walk with you phool wale road par with rain, mountains and sunset was one of the best walk I ever had 💕</div>
+<div class="glass hidden">And now… I would love to create more such unforgettable memories with you ❤️</div>
+</section>
+
+<!-- MEMORIES -->
+<section>
+<h2>Our Memories 📸</h2>
+
+<div class="gallery">
+<div class="card hidden"><img src="1.jpeg"><p>The Best Day Ever ❤️</p></div>
+<div class="card hidden"><img src="2.jpeg"><p>Those pretty eyes (I fall for them everytime)💕</p></div>
+<div class="card hidden"><img src="3.jpeg"><p>Most Comfortable Place 🥺</p></div>
+
+<div class="card hidden"><img src="4.jpeg"><p>More than 12 hrs with you (still not enough)❤️</p></div>
+<div class="card hidden"><img src="5.jpeg"><p>One of my favorite pics of us together✨</p></div>
+<div class="card hidden"><img src="6.jpeg"><p>2 cuties💖</p></div>
+
+<div class="card hidden"><img src="7.jpeg"><p>So so so so prettyyy 🌸</p></div>
+<div class="card hidden"><img src="8.jpeg"><p>Princess frrrrrr💕</p></div>
+<div class="card hidden"><img src="9.jpeg"><p>The food was just crazyy that day (ig the only day you liked pasta)❤️</p></div>
+</div>
+</section>
+
+<!-- COUNTER -->
+<section>
+<h2>Together Since ❤️</h2>
+<div class="counter">
+<span id="days"></span>
+<span id="hours"></span>
+<span id="minutes"></span>
+<span id="seconds"></span>
+</div>
+</section>
+
+<!-- LETTER -->
+<section>
+<h2>For My KitKat ❤️</h2>
+<p id="typingText" class="typing"></p>
+<button onclick="finalMessage()">One Last Thing ❤️</button>
+</section>
+
+<script>
+
+/* MUSIC */
+const song=document.getElementById("song");
+const progressBar=document.getElementById("progressBar");
+const currentTimeEl=document.getElementById("currentTime");
+const playIcon=document.getElementById("playIcon");
+
+let playing=false;
+
+function togglePlay(){
+if(!playing){
+song.play();
+playIcon.innerText="⏸";
+playing=true;
+}else{
+song.pause();
+playIcon.innerText="▶";
+playing=false;
+}
+}
+
+song.addEventListener("timeupdate", ()=>{
+if(song.duration && !isNaN(song.duration)){
+progressBar.value=(song.currentTime/song.duration)*100;
+}
+currentTimeEl.innerText=formatTime(song.currentTime);
+});
+
+progressBar.addEventListener("input", ()=>{
+if(song.duration){
+song.currentTime=(progressBar.value/100)*song.duration;
+}
+});
+
+function formatTime(t){
+let m=Math.floor(t/60);
+let s=Math.floor(t%60);
+if(s<10)s="0"+s;
+return m+":"+s;
+}
+
+/* COUNTER FIX */
+const daysEl=document.getElementById("days");
+const hoursEl=document.getElementById("hours");
+const minutesEl=document.getElementById("minutes");
+const secondsEl=document.getElementById("seconds");
+
+const start=new Date(2026,3,28,0,0,0);
+
+setInterval(()=>{
+let now=new Date();
+let diff=now-start;
+
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff/(1000*60*60))%24);
+let m=Math.floor((diff/(1000*60))%60);
+let s=Math.floor((diff/1000)%60);
+
+daysEl.innerText=d+" Days";
+hoursEl.innerText=h+" Hours";
+minutesEl.innerText=m+" Minutes";
+secondsEl.innerText=s+" Seconds";
+
+},1000);
+
+/* REST SAME */
+const stars=document.getElementById("stars");
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+stars.appendChild(s);
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},250);
+
+document.body.addEventListener("click",(e)=>{
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="fixed";
+heart.style.left=e.clientX+"px";
+heart.style.top=e.clientY+"px";
+heart.style.animation="floatUp 2s linear";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+});
+
+const heroMsg="You made everything feel different 💕";
+let hi=0;
+function heroType(){
+if(hi<heroMsg.length){
+document.getElementById("heroTyping").innerHTML+=heroMsg[hi++];
+setTimeout(heroType,40);
+}}
+heroType();
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting) e.target.classList.add("show");
+});
+});
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+const msg="The time spent with you has been something really special and I just want to spend more and more time with you.\n\n Baat rhi patience ki toh wo toh mere paas too much hai yaar aapke liye (and ofcc mai aapko jhel sakta hu yaar and lift you as well).\n\n And I love to remember all the things which you tell me yaar.\n\n Aapke saath crazyy hangouts pe jaana new new cheeze try karna, new new places try karna are the best thing to do yaar.\n\n No matter hum kitna bhi time spend karle its never enough.\n\n Whenver I listen to a love song nowadays, it just reminds me of you.\n\n 99% match in spotify (vibe match ho toh aisi ho).\n\nThe hair band which you gave me is the best gift ever yaar (its saif with me yaar forever).\n\nAnd honestly… I want many more moments like this with you.\n\nI love you so much and I'm so so so so much grateful to have you in my life. ❤️";
+let i=0;
+function type(){
+if(i<msg.length){
+document.getElementById("typingText").innerHTML+=msg[i++];
+setTimeout(type,40);
+}}
+type();
+
+function finalMessage(){
+alert("I want many more months like this with you yaar❤️");
+}
+
+</script>
+
+</body>
+</html>
